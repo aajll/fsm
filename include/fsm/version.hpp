@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: MIT */
+
 #ifndef FSM_VERSION_HPP
 #define FSM_VERSION_HPP
 

@@ -2,6 +2,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <fstream>
 #include <cstdlib>
+#include <string>
 
 enum class Light { Red, Green, Yellow };
 enum class Event { Timer };
@@ -15,6 +16,15 @@ TEST_CASE("dot graph generation and validation", "[fsm][dot]") {
 
     // Get DOT representation
     std::string dot = sm.to_dot();
+    REQUIRE(dot.find("digraph FSM") != std::string::npos);
+    REQUIRE(dot.find("rankdir=LR") != std::string::npos);
+    REQUIRE(dot.find("->") != std::string::npos);
+    REQUIRE(dot.find("[label=") != std::string::npos);
+
+#ifndef FSM_TEST_HAS_DOT
+    WARN("Graphviz 'dot' not found; skipping external DOT rendering validation");
+    return;
+#endif
 
     // Write to a temporary file
     const std::string dotFile = "fsm_test.dot";
