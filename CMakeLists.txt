@@ -37,7 +37,7 @@ target_include_directories(fsm INTERFACE
 # Doxygen documentation generation (optional)
 find_package(Doxygen QUIET)
 if (DOXYGEN_FOUND)
-    set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile.in)
+    set(DOXYGEN_IN ${CMAKE_CURRENT_SOURCE_DIR}/docs/Doxyfile.in)
     set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
     configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
     add_custom_target(doc
@@ -65,6 +65,12 @@ add_executable(fsm_tests
     test/edge_cases_test.cpp
     test/dot_graph_test.cpp)
 target_link_libraries(fsm_tests PRIVATE fsm Catch2::Catch2WithMain)
+
+find_program(GRAPHVIZ_DOT_EXECUTABLE dot)
+if (GRAPHVIZ_DOT_EXECUTABLE)
+    target_compile_definitions(fsm_tests PRIVATE FSM_TEST_HAS_DOT=1)
+endif()
+
 add_test(NAME fsm_tests COMMAND fsm_tests)
 
 # Installation rules (header‑only)

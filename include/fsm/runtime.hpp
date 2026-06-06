@@ -1,6 +1,10 @@
 /**
- * @file runtime.hpp
- * @brief Runtime (table‑driven) finite state machine core implementation.
+ * SPDX-License-Identifier: MIT
+ *
+ * @file: runtime.hpp
+ *
+ * @brief
+ *    Runtime (table-driven) finite state machine core implementation.
  *
  * This header provides a modern C++20 interface for a runtime-driven FSM.
  * Users supply their own `State` and `Event` enum classes (or any

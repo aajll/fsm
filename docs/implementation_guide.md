@@ -11,7 +11,7 @@
    - [Guard / Action Types](#guard--action-types)
    - [Transition Representation](#transition-representation)
    - [Composite Key & Transition Table](#composite-key--transition-table)
-3. [Defining the FSM (Initialization)](#defining-the-fsm-initialization)
+3. [Defining the FSM (Initialisation)](#defining-the-fsm-initialisation)
    - [Example State / Event enums](#example-state--event-enums)
    - [Adding Transitions (with guards & actions)](#adding-transitions-with-guards--actions)
 4. [Dispatching Events](#dispatching-events)
@@ -61,7 +61,7 @@ The helper struct `fsm_types<Context>` defines:
 using Guard  = std::function<bool(const Context&)>; // non-void
 using Action = std::function<void(Context&)>;       // non-void
 ```
-A partial specialization for `void` turns them into `std::function<bool()>` and `std::function<void()>` respectively, so you never need to provide a dummy argument.
+A partial specialisation for `void` turns them into `std::function<bool()>` and `std::function<void()>` respectively, so you never need to provide a dummy argument.
 
 ### Transition Representation
 ```cpp
@@ -92,7 +92,7 @@ Because the map only stores the key → `Transition` mapping, the runtime overhe
 
 ---
 
-## Defining the FSM (Initialization)
+## Defining the FSM (Initialisation)
 All transitions should be added **once** during system start-up.  This guarantees deterministic behaviour and avoids dynamic allocations in time‑critical contexts.
 
 ### Example State / Event enums

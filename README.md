@@ -13,7 +13,7 @@ A **lightweight, header‑only** finite state machine (FSM) library written in m
 
 ```bash
 # Clone the repo
-git clone https://github.com/yourname/fsm.git
+git clone https://github.com/aajll/fsm.git
 cd fsm
 
 # Configure & build (Release)

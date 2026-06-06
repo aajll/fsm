@@ -75,7 +75,7 @@ Any CI pipeline should run the above steps and fail on un‑formatted code.
 | **Functions / Methods** | `snake_case` | `add_transition`, `dispatch` |
 | **Variables / Parameters** | `snake_case` | `current_state`, `event_id` |
 | **Constants** | `SCREAMING_SNAKE` or `constexpr` scoped inside a class | `constexpr uint64_t key …` |
-| **Templates** | `T`, `State`, `Event`, `Context` – capitalized single letters or descriptive names. |
+| **Templates** | `T`, `State`, `Event`, `Context` – capitalised single letters or descriptive names. |
 | **Namespace** | all lower‑case, short – `fsm` |
 ---
 ### Types & Idioms
